@@ -75,6 +75,10 @@ class Authenticator
             return false;
         }
 
+        if (! is_string($credentials['username']) || ! is_string($credentials['password'])) {
+            return false;
+        }
+
         return hash_equals($this->username, $credentials['username']) && hash_equals($this->password, $credentials['password']);
     }
 

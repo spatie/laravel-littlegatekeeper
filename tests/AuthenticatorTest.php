@@ -25,3 +25,15 @@ it('does not set the session key after authorizing with incorrect credentials', 
     $this->authenticator->attempt(['username' => 'baduser', 'password' => 'badpass']);
     $this->get('/')->assertRedirect('/login');
 });
+
+it('returns false when credentials contain non-string values', function (array $credentials) {
+    $result = $this->authenticator->attempt($credentials);
+
+    expect($result)->toBeFalse();
+    expect($this->authenticator->isAuthenticated())->toBeFalse();
+})->with([
+    'array username' => [['username' => ['user'], 'password' => 'pass']],
+    'array password' => [['username' => 'user', 'password' => ['pass']]],
+    'int username' => [['username' => 123, 'password' => 'pass']],
+    'int password' => [['username' => 'user', 'password' => 123]],
+]);
