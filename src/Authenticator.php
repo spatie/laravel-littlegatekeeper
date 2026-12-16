@@ -34,8 +34,8 @@ class Authenticator
      */
     public function __construct($username, $password, $sessionKey, Session $session)
     {
-        $this->username = $username;
-        $this->password = $password;
+        $this->username = is_numeric($username) ? (string) $username : $username;
+        $this->password = is_numeric($password) ? (string) $password : $password;
         $this->sessionKey = $sessionKey;
         $this->session = $session;
     }
@@ -72,6 +72,10 @@ class Authenticator
     protected function validateCredentials($credentials)
     {
         if (! isset($credentials['username']) || ! isset($credentials['password'])) {
+            return false;
+        }
+
+        if (! is_string($credentials['username']) || ! is_string($credentials['password'])) {
             return false;
         }
 
