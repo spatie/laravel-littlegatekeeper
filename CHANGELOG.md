@@ -2,6 +2,16 @@
 
 All notable changes to `laravel-littlegatekeeper` will be documented in this file
 
+## 2.0.7 - 2026-12-16
+
+### What changed
+
+- Reject non-string submitted login credentials as failed attempts instead of throwing a server error, by @mokshupadhyay in https://github.com/spatie/laravel-littlegatekeeper/pull/72.
+- Support numeric configured usernames and passwords while keeping submitted credentials string-only and preserving timing-safe comparisons.
+- Add regression coverage for malformed input, exact matching, and numeric configuration.
+
+**Full changelog**: https://github.com/spatie/laravel-littlegatekeeper/compare/2.0.6...2.0.7
+
 ## 2.0.6 - 2026-02-21
 
 Support Laravel 13
